@@ -1,0 +1,7 @@
+.env
+.venv
+testes/
+__pycache__/
+historico_musicas.json
+musicas_baixadas/
+backup-musicas/

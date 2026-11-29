@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MusicFlow</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg: #0b0c10;
+            --sidebar: #101116;
+            --card: #14151b;
+            --card-hover: #1a1b23;
+            --border: #252630;
+            --text: #f3f4f6;
+            --muted: #90919e;
+            --accent: #8b5cf6;
+            --accent2: #6366f1;
+            --green: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            margin-bottom: 40px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand h2 span {
+            color: #a78bfa;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #646572;
+            margin: 0 10px 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            border-radius: 11px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .nav-item.active {
+            background: rgba(139, 92, 246, 0.13);
+            color: #c4b5fd;
+        }
+
+        .nav-item .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .server-box {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            background: #15161d;
+        }
+
+        .server-status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+        }
+
+        .server-box small {
+            color: var(--muted);
+            display: block;
+            margin-top: 9px;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 42px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .topbar small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+            margin-top: 7px;
+            letter-spacing: -1px;
+        }
+
+        .profile {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card);
+            color: #c4b5fd;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at 85% 40%, rgba(99,102,241,0.16), transparent 35%),
+                linear-gradient(110deg, #17151f, #11131a);
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .hero h2 {
+            font-size: clamp(25px, 4vw, 38px);
+            max-width: 550px;
+            line-height: 1.25;
+            letter-spacing: -1.2px;
+        }
+
+        .hero h2 span {
+            color: #a78bfa;
+        }
+
+        .hero p {
+            color: var(--muted);
+            margin-top: 12px;
+            line-height: 1.7;
+            max-width: 470px;
+            font-size: 14px;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 100px;
+            opacity: 0.13;
+            user-select: none;
+        }
+
+        /* SEARCH */
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .field input {
+            width: 100%;
+            background: #0f1016;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: white;
+            padding: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .field input:focus {
+            border-color: var(--accent);
+        }
+
+        .field input::placeholder {
+            color: #555663;
+        }
+
+        .primary-btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 18px;
+            background: linear-gradient(110deg, #8b5cf6, #6366f1);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .primary-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .search-btn {
+            grid-column: 1 / -1;
+            margin-top: 5px;
+        }
+
+        /* ALERTS */
+
+        .alert {
+            border-radius: 11px;
+            padding: 14px 16px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .alert.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .alert.success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+
+        /* RESULTS */
+
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .results-header h2 {
+            font-size: 16px;
+        }
+
+        .count {
+            font-size: 12px;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .track {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 12px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: background 0.2s;
+        }
+
+        .track:hover {
+            background: var(--card-hover);
+            border-color: var(--border);
+        }
+
+        .track-number {
+            width: 28px;
+            text-align: center;
+            color: #737482;
+            font-size: 13px;
+        }
+
+        .track-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .track-info h3 {
+            font-size: 14px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .track-info p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .track-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .youtube {
+            font-size: 12px;
+            color: #999aa8;
+        }
+
+        .open-btn {
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .open-btn:hover {
+            background: #292a35;
+        }
+
+        .download-btn {
+            margin-top: 22px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px 15px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+            opacity: 0.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #555663;
+            font-size: 12px;
+            padding: 20px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                padding: 25px;
+            }
+
+            .hero-decoration {
+                right: 15px;
+                font-size: 75px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .nav-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .nav {
+                display: flex;
+                gap: 8px;
+            }
+
+            .nav-item {
+                flex: 1;
+                justify-content: center;
+                margin: 0;
+                padding: 11px 8px;
+                font-size: 12px;
+            }
+
+            .nav-item .icon {
+                width: auto;
+            }
+
+            .main {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                margin-bottom: 22px;
+            }
+
+            .hero {
+                padding: 25px;
+            }
+
+            .hero-decoration {
+                display: none;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-btn {
+                grid-column: auto;
+            }
+
+            .track {
+                gap: 10px;
+                padding: 13px 5px;
+            }
+
+            .track-number {
+                width: 20px;
+            }
+
+            .track-actions {
+                gap: 6px;
+            }
+
+            .youtube {
+                display: none;
+            }
+
+            .open-btn {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">♫</div>
+
+            <h2>Music<span>Flow</span></h2>
+        </div>
+
+        <p class="nav-label">Menu</p>
+
+        <nav class="nav">
+
+            <a href="/" class="nav-item active">
+                <span class="icon">⌂</span>
+                Início
+            </a>
+
+            <a href="#resultados" class="nav-item">
+                <span class="icon">♫</span>
+                Resultados
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="server-box">
+
+                <div class="server-status">
+                    <span class="dot"></span>
+                    Servidor ativo
+                </div>
+
+                <small>MusicFlow · Local</small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <small>PAINEL DE MÚSICAS</small>
+                <h1>Início</h1>
+            </div>
+
+            <div class="profile">♫</div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h2>
+                Encontre suas próximas
+                <span>músicas.</span>
+            </h2>
+
+            <p>
+                Explore novos sons. Escolha um gênero musical,
+                defina a quantidade e descubra novas faixas.
+            </p>
+
+            <div class="hero-decoration">♫</div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+
+        <section class="section">
+
+            <h2 class="section-title">Nova pesquisa</h2>
+
+            {% if erro %}
+                <div class="alert error">
+                    {{ erro }}
+                </div>
+            {% endif %}
+
+            {% if mensagem %}
+                <div class="alert success">
+                    {{ mensagem }}
+                </div>
+            {% endif %}
+
+            <form action="/buscar" method="POST">
+
+                <div class="search-grid">
+
+                    <div class="field">
+
+                        <label for="genero">
+                            Gênero musical
+                        </label>
+
+                        <input
+                            type="text"
+                            id="genero"
+                            name="genero"
+                            placeholder="Ex: Rock, Piseiro, Jazz..."
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="quantidade">
+                            Quantidade
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantidade"
+                            name="quantidade"
+                            min="1"
+                            value="5"
+                            required
+                        >
+
+                    </div>
+
+                    <button class="primary-btn search-btn" type="submit">
+                        Buscar músicas
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section class="section" id="resultados">
+
+            <div class="results-header">
+
+                <h2>Resultados</h2>
+
+                {% if resultados %}
+                    <span class="count">
+                        {{ resultados|length }} faixa(s)
+                    </span>
+                {% else %}
+                    <span class="count">Sua seleção</span>
+                {% endif %}
+
+            </div>
+
+
+            {% if resultados %}
+
+                {% for musica in resultados %}
+
+                    <div class="track">
+
+                        <div class="track-number">
+                            {{ loop.index }}
+                        </div>
+
+                        <div class="track-info">
+
+                            <h3>{{ musica.titulo }}</h3>
+
+                            <p>{{ musica.canal }}</p>
+
+                        </div>
+
+                        <div class="track-actions">
+
+                            <span class="youtube">
+                                ▶ YouTube
+                            </span>
+
+                            <a
+                                class="open-btn"
+                                href="{{ musica.link }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Abrir
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+
+                <form action="/baixar" method="POST">
+
+                    <button class="primary-btn download-btn" type="submit">
+                        ↓ &nbsp; Baixar músicas encontradas
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="empty">
+
+                    <div class="empty-icon">♫</div>
+
+                    <p>Nenhuma música por aqui ainda.</p>
+
+                    <p style="margin-top: 8px; font-size: 13px;">
+                        Faça uma pesquisa para visualizar os resultados.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <footer class="footer">
+            MusicFlow · Busca e organização musical
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
