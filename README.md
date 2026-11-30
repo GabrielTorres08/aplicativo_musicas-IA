@@ -276,24 +276,24 @@ pip install -r requirements.txt
 
 Caso contrário, instale as dependências utilizadas pelos módulos do projeto.
 
+
 ### 5. Configurar variáveis de ambiente
 
 Crie um arquivo `.env` na raiz do projeto.
 
 Utilize o `.env.example` como referência, se disponível.
 
-Exemplo ilustrativo:
+Exemplo:
 
 ```dotenv
 API_KEY=SUA_CHAVE_GEMINI
 MODEL=MODELO_GEMINI
 CAMINHO_DOWNLOAD=C:\Users\Usuario\Music\MusicasIA
 YOUTUBE_API_KEY=SUA_CHAVE_YOUTUBE
+FLASK_SECRET_KEY=SUA_CHAVE_SECRETA
 ```
 
-> ⚠️ Os nomes e valores devem corresponder às variáveis utilizadas na versão atual do código.
-
-#### Descrição
+#### Descrição das variáveis
 
 | Variável | Descrição |
 |---|---|
@@ -301,8 +301,25 @@ YOUTUBE_API_KEY=SUA_CHAVE_YOUTUBE
 | `MODEL` | Modelo de IA configurado. |
 | `CAMINHO_DOWNLOAD` | Caminho da pasta onde os arquivos serão armazenados. |
 | `YOUTUBE_API_KEY` | Variável de configuração relacionada à API do YouTube, conforme o arquivo de exemplo. |
+| `FLASK_SECRET_KEY` | Chave secreta utilizada pelo Flask para assinar e proteger sessões e outros mecanismos de segurança. |
 
-> 🔐 Nunca compartilhe seu arquivo `.env` ou publique suas chaves de API em repositórios públicos.
+#### Gerando uma FLASK_SECRET_KEY
+
+Você pode gerar uma chave segura utilizando o próprio Python:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Copie o valor gerado e coloque-o no arquivo `.env`:
+
+```dotenv
+FLASK_SECRET_KEY=cole_a_chave_gerada_aqui
+```
+
+> ⚠️ Não utilize uma chave previsível. Gere uma chave aleatória e mantenha-a em segredo.
+
+> 🔐 Nunca compartilhe seu arquivo `.env` ou publique suas chaves de API em repositórios públicos. Mantenha o arquivo protegido pelo `.gitignore`.
 
 ---
 
